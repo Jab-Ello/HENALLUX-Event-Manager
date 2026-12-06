@@ -1,0 +1,15 @@
+vendor
+node_modules
+.env
+.env.*
+!.env.example
+database/database.sqlite
+database/*.sqlite
+database/*.bak-*
+storage/logs/*.log
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*.php
+!storage/framework/**/.gitkeep
+.git
+.gitignore

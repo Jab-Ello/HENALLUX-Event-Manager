@@ -1,0 +1,45 @@
+/.phpunit.cache
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/vendor
+.env
+.env.backup
+.env.production
+.phpactor.json
+Homestead.json
+Homestead.yaml
+auth.json
+npm-debug.log
+yarn-error.log
+/.fleet
+/.idea
+/.nova
+/.vscode
+/.zed
+database/database.sqlite
+database/*.bak-*
+storage/logs/*.log
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*.php
+!storage/framework/**/.gitkeep
+
+# Sauvegardes de donnees generees depuis Admin > Configuration du site (voir
+# App\Services\BackupService) : contiennent un export complet de la base
+# (donnees personnelles reelles incluses) et ne doivent jamais etre transmises
+# ou versionnees avec le code source.
+/storage/app/private/backups/*.json
+
+# Archives ou notes de travail ponctuelles qui ne font pas partie du code.
+*.tar.gz
+/doc_project_update.md
+
+# Project exclude paths
+/bootstrap/cache/
+/storage/app/
+/storage/debugbar/
+/storage/framework/

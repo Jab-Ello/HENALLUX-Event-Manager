@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "henallux",
+      "runtimeExecutable": "php",
+      "runtimeArgs": ["artisan", "serve", "--host=127.0.0.1", "--port=8321"],
+      "port": 8321
+    },
+    {
+      "name": "henallux-docker",
+      "runtimeExecutable": "docker",
+      "runtimeArgs": ["compose", "up", "app"],
+      "port": 8000
+    }
+  ]
+}

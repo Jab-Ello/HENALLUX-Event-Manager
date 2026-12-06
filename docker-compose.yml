@@ -1,0 +1,52 @@
+# Lancement LOCAL de l'application dans Docker (aucun PHP/Composer a
+# installer sur le PC). Utilisation :
+#   docker compose up -d     -> demarre (http://localhost:8000/connexion)
+#   docker compose down      -> arrete
+# Le code et la base SQLite (database/database.sqlite) restent dans ce dossier.
+
+x-app: &app
+  build: ./docker/dev
+  image: henallux-event-dev
+  working_dir: /app
+  volumes:
+    - ./:/app
+  environment:
+    # Prioritaires sur .env (qui peut pointer vers la base PostgreSQL de
+    # production) : en local, on utilise toujours la base SQLite du projet.
+    DB_CONNECTION: sqlite
+    DB_DATABASE: /app/database/database.sqlite
+    APP_URL: http://localhost:8000
+
+services:
+  app:
+    <<: *app
+    ports:
+      - "127.0.0.1:8000:8000"
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        [ -d vendor ] || composer install --no-interaction
+        [ -f .env ] || { cp .env.example .env; php artisan key:generate; }
+        [ -f database/database.sqlite ] || touch database/database.sqlite
+        php artisan migrate --force
+        php artisan henallux:seed-if-empty
+        # Serveur PHP integre appele directement (et non "artisan serve",
+        # qui relit .env et ignorerait les variables DB_* ci-dessus).
+        cd public
+        exec php -S 0.0.0.0:8000 ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1:8000/connexion') === false ? 1 : 0);"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 10s
+
+  # Envoi des mails automatiques planifies (routes/console.php), chaque minute.
+  scheduler:
+    <<: *app
+    command: php artisan schedule:work
+    depends_on:
+      app:
+        condition: service_healthy
